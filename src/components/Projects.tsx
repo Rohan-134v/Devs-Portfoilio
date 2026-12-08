@@ -1,24 +1,58 @@
 import { motion } from "framer-motion";
-import { useNavigate } from "react-router-dom";
-import { Github, ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ArrowUpRight, ExternalLink, Github } from "lucide-react";
 
 const PROJECT_ID_MAP: Record<number, string> = {
   1: "policy-aware-code-auditor",
   2: "airline-reservation-system",
   3: "real-time-streaming-platform",
   4: "smart-glove-healthcare",
+  5: "ssl-enhanced-federated-gan",
 };
 
-const projects = [
+type Project = {
+  id: number;
+  title: string;
+  cardTitle?: string;
+  date: string;
+  category: string;
+  description: string;
+  stats: string[];
+  stack: string[];
+  preview?: string;
+  github?: string;
+  live?: string;
+  image?: string;
+  imageAlt?: string;
+  artwork?: string;
+  featured?: boolean;
+};
+
+const projects: Project[] = [
+  {
+    id: 5,
+    title: "SSL-Enhanced Federated GAN Framework for Multi-Demographic Chest X-Ray Image Synthesis and Disease Classification",
+    cardTitle: "Federated Chest X-Ray Synthesis & Classification",
+    date: "Aug – Oct 2026",
+    category: "Capstone · AI / ML",
+    description:
+      "A privacy-preserving framework for chest X-ray synthesis across 3 simulated hospitals. DemoFedAvg improved DenseNet-121 accuracy from 62.6% to 68.0% and reduced the male–female accuracy gap by 93% on 2,455 unseen real patients.",
+    stats: ["112,679 images", "68.0% DenseNet-121 accuracy", "93% smaller accuracy gap"],
+    stack: ["PyTorch", "Flower", "DINOv2", "GANs", "Multi-GPU"],
+    artwork: "/images/projects/federated-learning.svg",
+    live: "https://ssl-enhanced-federated-gan-framewor-one.vercel.app/",
+    featured: true,
+  },
   {
     id: 1,
     title: "Policy-Aware Code Compliance Auditor",
     date: "Apr 2026",
     category: "AI / ML",
     description:
-      "A hybrid RAG + classifier system that auto-audits document databases against business policies, achieving a 93% compliance detection rate across live testing with scalable batch inference.",
+      "A hybrid RAG and classifier system that audits document databases against business policies, achieving a 93% compliance detection rate in live testing.",
     stats: ["93% detection rate", "60% fewer LLM calls", "75% lower inference cost"],
     stack: ["PyTorch", "CodeBERT", "LLaMA 3.1", "FAISS", "RAG"],
+    artwork: "/images/projects/code-audit.svg",
     github: "https://github.com/Rohan-134v/auditix-policy-aware-code-auditor",
   },
   {
@@ -27,9 +61,10 @@ const projects = [
     date: "Apr 2026",
     category: "Full Stack",
     description:
-      "A full-stack booking platform with a React/Vite frontend and Spring Boot REST backend, containerized with Docker. Real-time seat map resolving concurrent bookings with zero conflicts via Firebase Firestore transactions.",
-    stats: ["React + Spring Boot", "Firestore transactions", "Docker"],
-    stack: ["React", "Spring Boot", "Java 17", "Firebase Firestore", "Docker"],
+      "A React and Spring Boot booking platform with an interactive seat map that resolves concurrent bookings using Firestore transactions.",
+    stats: ["Zero booking conflicts", "React + Spring Boot", "Dockerized"],
+    stack: ["React", "Spring Boot", "Java 17", "Firestore", "Docker"],
+    artwork: "/images/projects/airline-booking.svg",
     github: "https://github.com/OOAD-Airline-Reservation-system/Airline-Reservation",
   },
   {
@@ -38,9 +73,10 @@ const projects = [
     date: "Jul 2025",
     category: "Full Stack",
     description:
-      "A live streaming app achieving sub-100ms latency using WebSockets and Node.js, handling multiple concurrent text and video streams with secure private room isolation and fault-tolerant reconnection logic.",
-    stats: ["Sub-100ms latency", "Zero data leakage", "Fault-tolerant reconnects"],
+      "A live streaming app using WebSockets and Node.js, with private room isolation and fault-tolerant reconnection for concurrent text and video streams.",
+    stats: ["Sub-100ms latency", "Private room isolation", "Fault-tolerant reconnects"],
     stack: ["MERN Stack", "WebSockets", "Node.js"],
+    artwork: "/images/projects/live-streaming.svg",
     github: "https://github.com/Rohan-134v/Streamvibe",
   },
   {
@@ -49,62 +85,55 @@ const projects = [
     date: "Jan 2025",
     category: "Embedded Systems",
     description:
-      "A wearable device converting sign language to real-time text using an Arduino, 4 flex sensors, and an MPU6050 via I2C — delivered wirelessly via HC-05 Bluetooth, enabling hearing-impaired patients to communicate independently in clinical settings.",
-    stats: ["4 flex sensors", "I2C + Bluetooth", "Zero external dependencies"],
+      "A wearable device that translates hand gestures into text using flex sensors and an MPU6050, then sends it over Bluetooth.",
+    stats: ["4 flex sensors", "I2C + Bluetooth", "Arduino"],
     stack: ["C++", "Arduino", "I2C", "Bluetooth"],
+    preview: "Gesture-to-text assistive device",
+    image: "/images/project.png",
+    imageAlt: "Prototype smart glove with flex sensors and microcontroller",
     github: "https://github.com/Rohan-134v/SignLanguage-Vocaliser",
   },
 ];
 
 export { PROJECT_ID_MAP };
 
-export default function Projects() {
-  const navigate = useNavigate();
-
+function ProjectPreview({ project }: { project: Project }) {
   return (
-    <section id="projects" className="relative py-24 px-6 border-t border-hairline overflow-hidden">
-      {/* dot grid */}
-      <svg className="pointer-events-none absolute inset-0 w-full h-full opacity-[0.07]" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <pattern id="proj-dots" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
-            <circle cx="1.5" cy="1.5" r="1.5" fill="#17B587" />
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill="url(#proj-dots)" />
-      </svg>
-      {/* rotating hexagon — bottom right */}
-      <motion.svg
-        animate={{ rotate: -360 }}
-        transition={{ duration: 45, repeat: Infinity, ease: "linear" }}
-        className="pointer-events-none absolute -bottom-16 -right-16 w-64 h-64 opacity-[0.13]"
-        viewBox="0 0 100 100"
-      >
-        <polygon points="50,5 90,27.5 90,72.5 50,95 10,72.5 10,27.5" fill="none" stroke="#17B587" strokeWidth="1.2" />
-        <polygon points="50,20 78,35 78,65 50,80 22,65 22,35" fill="none" stroke="#17B587" strokeWidth="0.8" strokeDasharray="3 4" />
-      </motion.svg>
-      {/* top-right floating diamond */}
-      <motion.svg
-        animate={{ rotate: [0, 90, 180, 270, 360] }}
-        transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-        className="pointer-events-none absolute -top-10 -right-10 w-44 h-44 opacity-[0.13]"
-        viewBox="0 0 100 100"
-      >
-        <rect x="20" y="20" width="60" height="60" fill="none" stroke="#17B587" strokeWidth="1" transform="rotate(45 50 50)" />
-        <rect x="32" y="32" width="36" height="36" fill="none" stroke="#17B587" strokeWidth="0.7" strokeDasharray="3 3" transform="rotate(45 50 50)" />
-      </motion.svg>
-      {/* mid-left floating triangle */}
-      <motion.svg
-        animate={{ y: [0, -12, 0] }}
-        transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none absolute top-1/2 -left-4 w-20 h-20 opacity-[0.15]"
-        viewBox="0 0 100 100"
-      >
-        <polygon points="50,10 90,90 10,90" fill="none" stroke="#17B587" strokeWidth="2.5" />
-      </motion.svg>
-      {/* green glow — top left */}
-      <div className="pointer-events-none absolute -top-10 -left-10 w-72 h-72 rounded-full bg-mint/8 blur-[80px]" />
-      {/* green glow — bottom right */}
-      <div className="pointer-events-none absolute -bottom-10 -right-10 w-60 h-60 rounded-full bg-mint/6 blur-[70px]" />
+    <div className={`relative isolate overflow-hidden rounded-xl border border-hairline bg-gradient-to-br from-mint-soft via-white to-[#e9f4f1] ${
+      project.featured ? "h-48 lg:h-full lg:min-h-[250px]" : "h-40"
+    }`}>
+      {project.image ? (
+        <>
+          <img
+            src={project.image}
+            alt={project.imageAlt ?? ""}
+            loading="lazy"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/10 to-transparent" />
+          {project.preview && (
+            <div className="absolute inset-x-0 bottom-0 p-5 text-white">
+              <p className="font-display text-lg font-semibold">{project.preview}</p>
+            </div>
+          )}
+        </>
+      ) : (
+        <img
+          src={project.artwork}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+      )}
+    </div>
+  );
+}
+
+export default function Projects() {
+  return (
+    <section id="projects" className="relative py-20 md:py-24 px-6 border-t border-hairline overflow-hidden">
+      <div className="pointer-events-none absolute -top-16 left-1/4 h-64 w-64 rounded-full bg-mint/5 blur-[90px]" />
 
       <div className="relative max-w-5xl mx-auto">
         <motion.p
@@ -119,66 +148,98 @@ export default function Projects() {
           initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="font-display text-3xl md:text-4xl font-semibold text-ink mb-14"
+          className="font-display text-3xl md:text-4xl font-semibold text-ink mb-10 md:mb-12"
         >
           Top Work
         </motion.h2>
 
-        <div className="grid md:grid-cols-2 gap-6">
+        <div className="grid gap-5 md:grid-cols-2 md:gap-6">
           {projects.map((project, i) => {
             const slug = PROJECT_ID_MAP[project.id];
             return (
-              <motion.div
+              <motion.article
                 key={project.id}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.5, delay: (i % 2) * 0.06 }}
-                onClick={() => slug && navigate(`/project/${slug}`)}
-                className="group cursor-pointer rounded-xl border border-hairline bg-white p-7 flex flex-col hover:border-mint-dark/50 transition-colors"
+                transition={{ duration: 0.45, delay: (i % 2) * 0.05 }}
+                className={`group overflow-hidden rounded-2xl border border-hairline bg-white transition-all duration-300 hover:-translate-y-1 hover:border-mint-dark/40 hover:shadow-lg hover:shadow-ink/5 ${
+                  project.featured ? "md:col-span-2 md:grid md:grid-cols-2" : ""
+                }`}
               >
-                <div className="flex items-center justify-between mb-4">
-                  <span className="font-mono text-[11px] uppercase tracking-widest text-mint-dark">
-                    {project.category}
-                  </span>
-                  <span className="font-mono text-[11px] text-muted">{project.date}</span>
+                <div className="p-3">
+                  <ProjectPreview project={project} />
                 </div>
 
-                <h3 className="font-display text-xl font-semibold text-ink mb-2 flex items-start gap-1.5">
-                  {project.title}
-                  <ArrowUpRight size={16} className="mt-1.5 opacity-0 group-hover:opacity-100 text-mint-dark transition-opacity flex-shrink-0" />
-                </h3>
+                <div className="flex min-w-0 flex-col px-5 pb-5 pt-2 md:px-6 md:pb-6">
+                  <div className="mb-3 flex items-center justify-between gap-3">
+                    <span className="font-mono text-[10px] uppercase tracking-widest text-mint-dark">
+                      {project.category}
+                    </span>
+                    <span className="font-mono text-[11px] text-muted">{project.date}</span>
+                  </div>
 
-                <p className="text-muted text-sm leading-relaxed mb-5">{project.description}</p>
+                  <h3 className="font-display text-lg font-semibold leading-snug text-ink md:text-xl">
+                    <Link
+                      to={`/project/${slug}`}
+                      className="rounded-sm outline-none transition-colors hover:text-mint-dark focus-visible:ring-2 focus-visible:ring-mint-dark"
+                    >
+                      {project.cardTitle ?? project.title}
+                    </Link>
+                  </h3>
 
-                <ul className="space-y-1.5 mb-6">
-                  {project.stats.map((s) => (
-                    <li key={s} className="text-xs text-ink flex items-center gap-2">
-                      <span className="w-1 h-1 rounded-full bg-mint-dark" /> {s}
-                    </li>
-                  ))}
-                </ul>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">{project.description}</p>
 
-                <div className="mt-auto flex items-center justify-between pt-4 border-t border-hairline">
-                  <div className="flex flex-wrap gap-1.5">
-                    {project.stack.map((t) => (
-                      <span key={t} className="text-[10px] font-mono uppercase tracking-wide text-muted">
-                        {t}
+                  <ul className="mt-4 flex flex-wrap gap-2">
+                    {project.stats.slice(0, 3).map((stat) => (
+                      <li
+                        key={stat}
+                        className="rounded-full bg-mint-soft px-3 py-1.5 text-[11px] font-medium text-ink"
+                      >
+                        {stat}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-4 flex flex-wrap gap-x-3 gap-y-1 border-t border-hairline pt-4">
+                    {project.stack.map((tech) => (
+                      <span key={tech} className="text-[10px] font-mono uppercase tracking-wide text-muted">
+                        {tech}
                       </span>
                     ))}
                   </div>
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(e) => e.stopPropagation()}
-                    className="flex-shrink-0 text-ink hover:text-mint-dark transition-colors ml-3"
-                    aria-label="View source on GitHub"
-                  >
-                    <Github size={16} />
-                  </a>
+
+                  <div className="mt-5 flex flex-wrap items-center gap-2">
+                    <Link
+                      to={`/project/${slug}`}
+                      className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-ink px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-mint-dark"
+                    >
+                      Project details <ArrowUpRight size={14} />
+                    </Link>
+                    {project.live && (
+                      <a
+                        href={project.live}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-hairline px-4 py-2 text-xs font-semibold text-ink transition-colors hover:border-mint-dark hover:text-mint-dark"
+                      >
+                        Live demo <ExternalLink size={13} />
+                      </a>
+                    )}
+                    {project.github && (
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`View ${project.title} on GitHub`}
+                        className="inline-flex min-h-10 items-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold text-muted transition-colors hover:text-ink"
+                      >
+                        <Github size={15} /> GitHub
+                      </a>
+                    )}
+                  </div>
                 </div>
-              </motion.div>
+              </motion.article>
             );
           })}
         </div>

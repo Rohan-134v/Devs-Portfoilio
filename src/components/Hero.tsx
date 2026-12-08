@@ -3,7 +3,7 @@ import { Download, Github, Linkedin, Mail } from "lucide-react";
 
 export default function Hero() {
   return (
-    <section className="relative w-full px-6 pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden">
+    <section className="relative w-full px-5 sm:px-6 pt-28 pb-16 md:pt-40 md:pb-28 overflow-hidden">
       <div id="home" className="absolute top-0 left-0" />
       {/* dot grid */}
       <svg className="pointer-events-none absolute inset-0 w-full h-full opacity-[0.07]" xmlns="http://www.w3.org/2000/svg">
@@ -48,7 +48,7 @@ export default function Hero() {
         <polygon points="50,32 74,80 26,80" fill="none" stroke="#17B587" strokeWidth="2" strokeDasharray="4 4" />
       </motion.svg>
 
-      <div className="max-w-6xl mx-auto w-full grid md:grid-cols-2 gap-16 items-center">
+      <div className="max-w-6xl mx-auto w-full grid md:grid-cols-2 gap-10 md:gap-16 items-center">
         {/* === LEFT: TEXT === */}
         <div>
           <motion.div
@@ -68,11 +68,13 @@ export default function Hero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="font-display text-5xl sm:text-6xl font-bold text-ink leading-[1.05] tracking-tight"
+            className="font-display text-4xl sm:text-5xl xl:text-6xl font-bold text-ink leading-[1.05] tracking-tight"
           >
-            CSE Student,
+            CSE Student
             <br />
-            Eager to Learn
+            Building AI
+            <br />
+            &amp; Software
           </motion.h1>
 
           <motion.p
@@ -81,9 +83,9 @@ export default function Hero() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="mt-6 text-muted text-base leading-relaxed max-w-md"
           >
-            Fourth-year at PES University, Bengaluru. I spend most of my time
-            reading, building things, and figuring out how stuff works.
-            This is a small collection of what I've been up to.
+            Fourth-year Computer Science student at PES University, Bengaluru.
+            I build applied machine learning systems and software, from research
+            prototypes to full-stack applications.
           </motion.p>
 
           <motion.div
@@ -125,13 +127,13 @@ export default function Hero() {
           initial={{ opacity: 0, scale: 0.94 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.7, delay: 0.15 }}
-          className="relative mx-auto md:mx-0 w-64 sm:w-80 md:w-full max-w-sm"
+          className="relative mx-auto w-full max-w-sm md:mx-0 md:w-full"
         >
           {/* mint squiggle shapes */}
-          <svg className="absolute -bottom-8 -right-8 w-40 h-40 text-mint -z-10" viewBox="0 0 100 100" fill="none">
+          <svg className="hidden sm:block absolute -bottom-8 -right-8 w-40 h-40 text-mint -z-10" viewBox="0 0 100 100" fill="none">
             <path d="M10 70 L45 35 L60 50 L95 15" stroke="currentColor" strokeWidth="14" strokeLinecap="round" />
           </svg>
-          <svg className="absolute -left-10 top-8 w-10 h-10 text-ink" viewBox="0 0 40 40" fill="none">
+          <svg className="hidden sm:block absolute -left-10 top-8 w-10 h-10 text-ink" viewBox="0 0 40 40" fill="none">
             <path d="M2 30 L12 18 L20 26 L38 4" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
 

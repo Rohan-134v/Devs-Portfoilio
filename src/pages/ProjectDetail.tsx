@@ -4,6 +4,51 @@ import { motion } from "framer-motion";
 import { ArrowLeft, Github, ExternalLink, CheckCircle2 } from "lucide-react";
 
 const projects: Record<string, any> = {
+  "ssl-enhanced-federated-gan": {
+    title: "Federated Chest X-Ray Synthesis & Classification",
+    category: "Capstone · AI / ML",
+    status: "Completed",
+    github: null,
+    live: "https://ssl-enhanced-federated-gan-framewor-one.vercel.app/",
+    stack: ["PyTorch", "Flower", "Self-Supervised Learning", "DINOv2", "AC-GAN", "Multi-GPU Training", "FastAPI", "AWS EC2", "Docker"],
+    summary: "A privacy-preserving federated learning framework for chest X-ray synthesis and disease classification across 3 simulated hospitals, with different source datasets and demographic mixes. The framework trained on 112,679 images while keeping data local to each site.",
+    sections: [
+      {
+        title: "Framework",
+        items: [
+          "Simulated 3 non-IID hospital sites with different datasets, scanners, disease distributions, and age/sex mixes using NIH, COVIDx, CheXpert, RSNA, and Pediatric data.",
+          "Trained a conditional AC-GAN using Flower federated learning; only model weights were exchanged between sites.",
+          "Conditioned generation on 128-dimensional self-supervised embeddings from a frozen DINOv2 ViT-S/14, with a perceptual loss in DINOv2 embedding space.",
+          "Designed DemoFedAvg, a rarity-weighted aggregation strategy for non-IID sites.",
+        ],
+      },
+      {
+        title: "Training & Evaluation",
+        items: [
+          "Ran distributed multi-GPU training on 2 NVIDIA T4 GPUs with parallel hospital clients for 30 federated rounds using fp16 mixed precision.",
+          "Completed 4 full runs of approximately 2 hours each with zero failures.",
+          "Evaluated disease classification on 2,455 unseen real patients; DemoFedAvg improved DenseNet-121 accuracy from 62.6% to 68.0% compared with FedAvg and reduced the male–female accuracy gap by 93%.",
+          "Generated images had 0 near-copies of training images.",
+        ],
+      },
+      {
+        title: "Deployment & Testing",
+        content: "Deployed a FastAPI image generator on AWS EC2 using Docker and Caddy, with a React frontend hosted on Vercel. The project includes 105 automated tests.",
+      },
+      {
+        title: "Project Metrics",
+        stats: [
+          { label: "Simulated Sites", value: "3" },
+          { label: "Training Images", value: "112,679" },
+          { label: "Federated Rounds", value: "30" },
+          { label: "DenseNet-121 Accuracy", value: "68.0%" },
+          { label: "Accuracy Gap Reduction", value: "93%" },
+          { label: "Automated Tests", value: "105" },
+        ],
+      },
+    ],
+  },
+
   "policy-aware-code-auditor": {
     title: "Policy-Aware Code Compliance Auditor",
     category: "AI / ML",
@@ -260,6 +305,7 @@ export const PROJECT_ID_MAP: Record<number, string> = {
   2: "airline-reservation-system",
   3: "real-time-streaming-platform",
   4: "smart-glove-healthcare",
+  5: "ssl-enhanced-federated-gan",
 };
 
 export default function ProjectDetail() {
@@ -367,9 +413,14 @@ export default function ProjectDetail() {
             <span className="flex items-center gap-1.5 text-muted text-xs font-mono">
               <CheckCircle2 size={12} className="text-mint-dark" /> {project.status}
             </span>
+            {project.category && (
+              <span className="rounded-full border border-hairline bg-white/70 px-2.5 py-1 text-[10px] font-mono uppercase tracking-widest text-mint-dark">
+                {project.category}
+              </span>
+            )}
           </div>
 
-          <h1 className="font-display text-3xl md:text-4xl font-semibold tracking-tight mb-5 leading-snug text-ink">
+          <h1 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight mb-5 leading-[1.12] text-ink">
             {project.title}
           </h1>
 
@@ -378,14 +429,16 @@ export default function ProjectDetail() {
           </p>
 
           <div className="flex flex-wrap gap-3">
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 px-4 py-2 rounded-md border border-hairline text-sm font-medium text-ink hover:border-mint-dark hover:text-mint-dark transition-colors"
-            >
-              <Github size={15} /> View source
-            </a>
+            {project.github && (
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-4 py-2 rounded-md border border-hairline text-sm font-medium text-ink hover:border-mint-dark hover:text-mint-dark transition-colors"
+              >
+                <Github size={15} /> View source
+              </a>
+            )}
             {project.live && (
               <a
                 href={project.live}

@@ -8,18 +8,23 @@ const skillGroups = [
   {
     title: "AI / ML",
     skills: [
-      "PyTorch", "HuggingFace Transformers", "CodeBERT", "LLaMA 3.1",
-      "LoRA / PEFT", "FAISS", "RAG", "NLP Pipelines", "LLM Fine-Tuning",
-      "Transformer Architectures", "Scikit-learn", "NumPy", "Pandas",
-      "Prompt Engineering",
+      "PyTorch", "Hugging Face", "Flower", "Scikit-learn", "FAISS",
+      "GANs", "Federated Learning", "Self-Supervised Learning",
+      "DINOv2", "RAG", "LoRA / PEFT", "Multi-GPU Training",
     ],
   },
   {
-    title: "Web & Backend",
+    title: "Backend & Web",
     skills: [
-      "React.js", "Node.js", "Express.js", "Spring Boot", "FastAPI",
-      "REST APIs", "WebSockets", "Docker", "Redis", "MongoDB",
-      "Firebase Firestore", "HTML5", "CSS3",
+      "FastAPI", "Spring Boot", "Node.js", "Express.js", "React.js",
+      "REST APIs", "WebSockets",
+    ],
+  },
+  {
+    title: "Cloud, Databases & Tools",
+    skills: [
+      "AWS EC2", "Docker", "Redis", "MongoDB", "Firebase Firestore",
+      "Git", "Linux",
     ],
   },
 ];
@@ -91,7 +96,7 @@ export default function Skills() {
           What I work with
         </motion.h2>
 
-        <div className="grid md:grid-cols-3 gap-x-10 gap-y-12">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-12">
           {skillGroups.map((group, i) => (
             <motion.div
               key={group.title}

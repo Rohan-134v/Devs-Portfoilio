@@ -114,15 +114,14 @@ export default function About() {
           <p className="text-ink text-lg leading-relaxed">
             I'm a fourth-year Computer Science student at{" "}
             <strong className="font-semibold">PES University, Bengaluru</strong>.
-            I got into coding because I genuinely enjoy it, and over the years
-            I've picked up bits of AI/ML, web development, and embedded systems
-            mostly by building things and breaking them.
+            I build across applied machine learning and software engineering,
+            from reproducible research systems to full-stack applications.
           </p>
           <p className="text-muted leading-relaxed">
-            I've had some good opportunities along the way — a research internship,
-            a few team projects, some late nights debugging things I probably
-            overcomplicated. I'm not an expert at anything yet, but I'm curious,
-            I work hard, and I care about doing things properly.
+            My recent work includes anti-money laundering research pipelines and
+            a federated learning framework for chest X-ray synthesis and
+            classification. I enjoy turning experiments into reliable,
+            testable software.
           </p>
 
           {/* styled pull-quote */}

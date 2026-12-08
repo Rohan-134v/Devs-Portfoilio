@@ -20,6 +20,7 @@ const PROJECT_ID_MAP: Record<number, string> = {
   2: 'airline-reservation-system',
   3: 'real-time-streaming-platform',
   4: 'smart-glove-healthcare',
+  5: 'ssl-enhanced-federated-gan',
 };
 export { PROJECT_ID_MAP };
 

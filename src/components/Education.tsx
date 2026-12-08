@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Award, Trophy, ExternalLink } from "lucide-react";
+import { Award, Trophy, ExternalLink, GraduationCap } from "lucide-react";
 
 const certifications = [
   {
@@ -93,6 +93,19 @@ export default function Education() {
         >
           My Academic Achievements
         </motion.h2>
+
+        <div className="flex items-start gap-4 p-5 mb-10 rounded-lg border border-hairline bg-white/60 max-w-2xl">
+          <span className="w-9 h-9 rounded-md bg-mint-soft flex items-center justify-center flex-shrink-0">
+            <GraduationCap size={16} className="text-mint-dark" />
+          </span>
+          <div>
+            <h3 className="font-display text-base font-semibold text-ink">
+              Bachelor of Technology in Computer Science &amp; Engineering
+            </h3>
+            <p className="text-sm text-mint-dark font-medium mt-1">PES University · Bengaluru, India</p>
+            <p className="font-mono text-[11px] text-muted mt-1">2023 – 2027</p>
+          </div>
+        </div>
 
         {/* Two-column grid: Certifications + Achievements */}
         <div className="grid md:grid-cols-2 gap-10">

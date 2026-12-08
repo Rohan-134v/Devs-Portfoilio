@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" fill="none">
+  <defs>
+    <linearGradient id="audit-bg" x1="0" y1="0" x2="900" y2="320" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E9F7F2"/>
+      <stop offset="1" stop-color="#F7FBF9"/>
+    </linearGradient>
+    <pattern id="audit-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#159D77" fill-opacity=".1"/>
+    </pattern>
+  </defs>
+  <rect width="900" height="320" fill="url(#audit-bg)"/>
+  <rect width="900" height="320" fill="url(#audit-grid)"/>
+
+  <rect x="62" y="44" width="322" height="232" rx="18" fill="#111214"/>
+  <rect x="62" y="44" width="322" height="38" rx="18" fill="#202327"/>
+  <path d="M62 64v18h322V64" fill="#202327"/>
+  <circle cx="88" cy="63" r="5" fill="#F28C83"/>
+  <circle cx="106" cy="63" r="5" fill="#E9C46A"/>
+  <circle cx="124" cy="63" r="5" fill="#36D6A4"/>
+  <text x="86" y="112" fill="#36D6A4" font-family="Consolas,monospace" font-size="13">function</text>
+  <text x="157" y="112" fill="#F5F7F6" font-family="Consolas,monospace" font-size="13">authorizeTransfer()</text>
+  <path d="M88 136h20m10 0h112M88 158h44m10 0h86M88 180h22m10 0h80M88 202h52m10 0h109" stroke="#7D858B" stroke-width="5" stroke-linecap="round"/>
+  <path d="M88 228h25m12 0h94" stroke="#36D6A4" stroke-opacity=".85" stroke-width="5" stroke-linecap="round"/>
+  <text x="86" y="255" fill="#AEB6B3" font-family="Consolas,monospace" font-size="11">policy check</text>
+
+  <path d="M414 160h65m-16-16 16 16-16 16" stroke="#159D77" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="446" cy="160" r="34" fill="#fff" fill-opacity=".75" stroke="#D7E9E2"/>
+
+  <rect x="520" y="44" width="318" height="232" rx="18" fill="#fff" stroke="#D7E9E2"/>
+  <rect x="548" y="70" width="38" height="46" rx="8" fill="#E5F6F0"/>
+  <path d="M558 84h18m-18 8h18m-18 8h12" stroke="#159D77" stroke-width="2" stroke-linecap="round"/>
+  <text x="600" y="88" fill="#73767F" font-family="Arial,sans-serif" font-size="12" letter-spacing="2">POLICY AUDIT</text>
+  <text x="548" y="151" fill="#111214" font-family="Arial,sans-serif" font-size="19" font-weight="700">Compliance check</text>
+  <path d="M548 170h258" stroke="#E7E7E5"/>
+  <circle cx="570" cy="207" r="14" fill="#E5F6F0"/>
+  <path d="m564 207 4 4 8-9" stroke="#159D77" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="596" y="204" fill="#111214" font-family="Arial,sans-serif" font-size="14" font-weight="700">Policy matched</text>
+  <text x="596" y="224" fill="#73767F" font-family="Arial,sans-serif" font-size="12">93% detection rate</text>
+</svg>

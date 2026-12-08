@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" fill="none">
+  <defs>
+    <linearGradient id="fed-bg" x1="0" y1="0" x2="640" y2="480" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E6F7F1"/>
+      <stop offset="1" stop-color="#F8FCFA"/>
+    </linearGradient>
+    <pattern id="fed-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#159D77" fill-opacity=".12"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="480" fill="url(#fed-bg)"/>
+  <rect width="640" height="480" fill="url(#fed-grid)"/>
+  <text x="32" y="39" fill="#159D77" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="2">FEDERATED TRAINING</text>
+
+  <g>
+    <rect x="32" y="60" width="176" height="154" rx="18" fill="#fff" fill-opacity=".96" stroke="#D7E9E2"/>
+    <circle cx="62" cy="94" r="18" fill="#E5F6F0"/>
+    <path d="M56 101V86h12v15m-15 0h18m-12-10h3" stroke="#159D77" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="88" y="89" fill="#73767F" font-family="Arial,sans-serif" font-size="10" letter-spacing="1.5">HOSPITAL</text>
+    <text x="88" y="108" fill="#111214" font-family="Arial,sans-serif" font-size="15" font-weight="700">Site 01</text>
+    <path d="M50 128h140" stroke="#E7E7E5"/>
+    <circle cx="60" cy="158" r="8" fill="#E5F6F0"/>
+    <path d="m56 158 3 3 5-6" stroke="#159D77" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="76" y="162" fill="#73767F" font-family="Arial,sans-serif" font-size="11">Data stays local</text>
+  </g>
+
+  <g>
+    <rect x="232" y="60" width="176" height="154" rx="18" fill="#fff" fill-opacity=".96" stroke="#D7E9E2"/>
+    <circle cx="262" cy="94" r="18" fill="#E5F6F0"/>
+    <path d="M256 101V86h12v15m-15 0h18m-12-10h3" stroke="#159D77" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="288" y="89" fill="#73767F" font-family="Arial,sans-serif" font-size="10" letter-spacing="1.5">HOSPITAL</text>
+    <text x="288" y="108" fill="#111214" font-family="Arial,sans-serif" font-size="15" font-weight="700">Site 02</text>
+    <path d="M250 128h140" stroke="#E7E7E5"/>
+    <circle cx="260" cy="158" r="8" fill="#E5F6F0"/>
+    <path d="m256 158 3 3 5-6" stroke="#159D77" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="276" y="162" fill="#73767F" font-family="Arial,sans-serif" font-size="11">Data stays local</text>
+  </g>
+
+  <g>
+    <rect x="432" y="60" width="176" height="154" rx="18" fill="#fff" fill-opacity=".96" stroke="#D7E9E2"/>
+    <circle cx="462" cy="94" r="18" fill="#E5F6F0"/>
+    <path d="M456 101V86h12v15m-15 0h18m-12-10h3" stroke="#159D77" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="488" y="89" fill="#73767F" font-family="Arial,sans-serif" font-size="10" letter-spacing="1.5">HOSPITAL</text>
+    <text x="488" y="108" fill="#111214" font-family="Arial,sans-serif" font-size="15" font-weight="700">Site 03</text>
+    <path d="M450 128h140" stroke="#E7E7E5"/>
+    <circle cx="460" cy="158" r="8" fill="#E5F6F0"/>
+    <path d="m456 158 3 3 5-6" stroke="#159D77" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="476" y="162" fill="#73767F" font-family="Arial,sans-serif" font-size="11">Data stays local</text>
+  </g>
+
+  <path d="M120 214c0 49 75 58 147 94m53-94v94m200-94c0 49-75 58-147 94" stroke="#159D77" stroke-opacity=".55" stroke-width="2" stroke-dasharray="6 7"/>
+  <circle cx="120" cy="214" r="4" fill="#159D77"/>
+  <circle cx="320" cy="214" r="4" fill="#159D77"/>
+  <circle cx="520" cy="214" r="4" fill="#159D77"/>
+
+  <rect x="125" y="307" width="390" height="112" rx="22" fill="#111214"/>
+  <circle cx="176" cy="363" r="22" fill="#36D6A4"/>
+  <path d="M165 359h22m-11-11v30m-10-19 10-11 10 11" stroke="#111214" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="214" y="356" fill="#fff" font-family="Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="1">GLOBAL MODEL</text>
+  <text x="214" y="382" fill="#B8C2BE" font-family="Arial,sans-serif" font-size="12">Only model updates are shared</text>
+</svg>

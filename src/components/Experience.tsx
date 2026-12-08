@@ -4,11 +4,11 @@ const experiences = [
   {
     role: "Research Intern",
     org: "CoDMAV Research Lab, PES University",
-    date: "May 2025 – Present",
+    date: "June – July 2026",
     bullets: [
-      "Engineered an AMLSim replay pipeline with controllable fraud burst injection, enabling fully reproducible experimentation across all evaluation scenarios for an anti-money laundering detection system.",
-      "Built a FastAPI async serving layer with streaming cache management, migrating from an in-memory Python dict to Redis for scalable, low-latency inference throughput.",
-      "Implemented all 5 evaluation scenarios and baseline systems end-to-end, forming the empirical backbone of an active research publication (manuscript in preparation).",
+      "Built an AMLSim replay pipeline with controllable fraud-burst injection, making evaluation scenarios for an anti-money laundering detection system reproducible.",
+      "Developed a FastAPI async serving layer with streaming cache management and migrated the cache from an in-memory Python dictionary to Redis for scalable, low-latency inference.",
+      "Implemented all 5 evaluation scenarios and baseline systems end-to-end for a research paper (manuscript in preparation), contributing to the experimental setup, baseline comparison, and ablation sections.",
     ],
     tags: ["FastAPI", "Redis", "Python", "Research"],
   },
@@ -20,8 +20,8 @@ const leadership = [
     org: "IEEE PESU Student Branch",
     date: "August 2025 – June 2026",
     bullets: [
-      "Led technical direction for 200+ students, designing an AI and cybersecurity curriculum delivered across workshops; managed all CTF competition infrastructure end-to-end.",
-      "Mentored junior members via structured code reviews, helping 10+ teams ship their first open-source projects.",
+      "Planned and facilitated hands-on AI and cybersecurity workshops for 200+ students; managed infrastructure for chapter-level Capture The Flag (CTF) competitions.",
+      "Led peer-to-peer technical mentorship, reviewing code and sharing practices that helped junior members move from learning concepts to shipping open-source software.",
     ],
     tags: ["Leadership", "Mentoring"],
   },

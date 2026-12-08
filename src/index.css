@@ -13,6 +13,19 @@ body {
   color: #111214;
 }
 
+section > svg.pointer-events-none {
+  opacity: 0.045 !important;
+}
+
+section > div.pointer-events-none.absolute.rounded-full {
+  opacity: 0.75;
+}
+
+#contact .pointer-events-none svg,
+main > div > svg.pointer-events-none.fixed {
+  opacity: 0.06 !important;
+}
+
 ::selection {
   background-color: #2FD8A555;
   color: #111214;
